@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Official Bio Hub — Videos, PDFs &amp; Forms</title>
+    <meta
+      name="description"
+      content="Watch featured YouTube videos, download free PDF guides, and access forms and resources from one link."
+    />
+    <meta name="theme-color" content="#F5F0E6" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Official Bio Hub — Videos, PDFs &amp; Forms" />
+    <meta
+      property="og:description"
+      content="Watch featured YouTube videos, download free PDF guides, and access forms and resources from one link."
+    />
+    <link rel="stylesheet" href="styles.css?v=14" />
+  </head>
+  <body>
+    <div class="ambient-bg" aria-hidden="true"></div>
+
+    <main class="page-shell">
+      <aside id="inapp-banner" class="inapp-banner" hidden>
+        <div class="inapp-banner__content">
+          <span class="inapp-banner__icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+          </span>
+          <p id="inapp-banner-text">
+            Opening from Instagram? Tap <strong>Watch on YouTube</strong> to launch the app, or tap
+            <strong>⋯ → Open in Browser</strong> for downloads and full-screen viewing.
+          </p>
+        </div>
+        <button
+          id="dismiss-inapp-btn"
+          class="inapp-banner__dismiss"
+          type="button"
+          aria-label="Dismiss tip"
+        >
+          &times;
+        </button>
+      </aside>
+
+      <header class="top-bar">
+        <div class="top-pill">
+          <span class="top-pill__dot" aria-hidden="true"></span>
+          <span id="top-status-text">Official Links</span>
+        </div>
+        <div class="top-actions">
+          <button id="share-page-btn" class="icon-btn" type="button" aria-label="Share this page">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            <span>Share</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="profile-card" aria-label="Creator profile">
+        <div class="avatar-wrap">
+          <div id="avatar-inner" class="avatar-inner"></div>
+        </div>
+        <div class="profile-title-row">
+          <h1 id="profile-name" class="profile-name"></h1>
+          <span id="profile-badge" class="verified-badge" hidden></span>
+        </div>
+        <p id="profile-handle" class="profile-handle" hidden></p>
+        <p id="profile-bio" class="profile-bio" hidden></p>
+        <nav id="quick-socials" class="quick-socials" aria-label="Quick social links" hidden></nav>
+      </section>
+
+      <section id="video-spotlight" class="video-spotlight" aria-label="Featured YouTube video" hidden>
+        <div id="video-media" class="video-media"></div>
+        <div class="video-body">
+          <h2 id="video-title" class="video-title"></h2>
+          <p id="video-desc" class="video-desc" hidden></p>
+          <div class="video-actions">
+            <a id="watch-yt-btn" class="btn-primary-yt" href="#">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+              <span id="watch-yt-label">Watch on YouTube</span>
+            </a>
+            <button id="preview-yt-btn" class="btn-secondary" type="button" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              <span>Preview Here</span>
+            </button>
+          </div>
+          <p id="video-hint" class="video-hint" hidden></p>
+        </div>
+      </section>
+
+      <nav
+        id="category-filter-bar"
+        class="filter-bar"
+        aria-label="Filter links by category"
+        hidden
+      ></nav>
+
+      <div id="link-groups-container" class="link-groups-wrap"></div>
+
+      <footer class="page-footer">
+        <span id="footer-note"></span>
+        <div class="footer-actions">
+          <button id="copy-link-footer-btn" class="icon-btn" type="button" hidden>
+            Copy Page Link
+          </button>
+        </div>
+      </footer>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="config.js?v=12"></script>
+    <script src="app.js?v=12"></script>
+  </body>
+</html>

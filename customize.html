@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customize Bio Hub — Videos, PDFs, Forms &amp; Links</title>
+    <link rel="stylesheet" href="styles.css?v=14" />
+    <style>
+      .editor-shell {
+        position: relative;
+        z-index: 1;
+        max-width: 1020px;
+        margin: 0 auto;
+        padding: 28px 16px 64px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .editor-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .editor-header h1 {
+        font-size: 1.45rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .editor-sub {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+      }
+
+      .editor-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      @media (min-width: 880px) {
+        .editor-grid {
+          grid-template-columns: 1.2fr 0.8fr;
+          align-items: start;
+        }
+      }
+
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xl);
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        backdrop-filter: blur(16px);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .panel h2 {
+        font-size: 1rem;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+      }
+
+      .field-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 11px;
+      }
+
+      @media (min-width: 540px) {
+        .field-grid--two {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .field label {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+
+      .field input,
+      .field select,
+      .field textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface-strong);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 0.88rem;
+      }
+
+      .field textarea {
+        min-height: 70px;
+        resize: vertical;
+      }
+
+      .check-row {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.84rem;
+        color: var(--text-muted);
+      }
+
+      .group-box {
+        border: 1px solid var(--border-strong);
+        background: rgba(15, 23, 42, 0.45);
+        border-radius: 16px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .social-item-row {
+        border: 1px solid var(--border);
+        background: var(--surface-strong);
+        border-radius: 13px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+
+      .social-item-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .mini-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .mini-btn {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        border-radius: 8px;
+        padding: 5px 9px;
+        font-size: 0.76rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .mini-btn:hover {
+        border-color: var(--border-strong);
+      }
+
+      .mini-btn--danger {
+        color: #fda4af;
+      }
+
+      .code-box {
+        width: 100%;
+        min-height: 280px;
+        padding: 12px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: #050913;
+        color: #e2e8f0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.78rem;
+        line-height: 1.45;
+        resize: vertical;
+      }
+
+      .btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .output-url {
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: #050913;
+        border: 1px solid var(--border);
+        color: #38bdf8;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.8rem;
+        word-break: break-all;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ambient-bg" aria-hidden="true"></div>
+
+    <main class="editor-shell">
+      <header class="editor-header">
+        <div>
+          <h1>Instagram Bio Link Hub Configurator</h1>
+          <p class="editor-sub">
+            Add YouTube videos, PDF guides, Google Forms, and custom links, then download
+            <code>config.js</code>.
+          </p>
+        </div>
+        <div class="btn-row">
+          <a class="icon-btn" href="index.html" style="text-decoration: none">Open Landing Page</a>
+        </div>
+      </header>
+
+      <div class="editor-grid">
+        <div style="display: flex; flex-direction: column; gap: 18px">
+          <section class="panel">
+            <h2>1. Profile &amp; Layout</h2>
+            <div class="field-grid field-grid--two">
+              <div class="field">
+                <label for="cfg-name">Channel / Brand Name</label>
+                <input id="cfg-name" type="text" />
+              </div>
+              <div class="field">
+                <label for="cfg-handle">Instagram Handle</label>
+                <input id="cfg-handle" type="text" placeholder="@yourhandle" />
+              </div>
+              <div class="field">
+                <label for="cfg-badge">Badge Text</label>
+                <input id="cfg-badge" type="text" placeholder="Official Links" />
+              </div>
+              <div class="field">
+                <label for="cfg-avatar">Avatar Image URL or Path (optional)</label>
+                <input id="cfg-avatar" type="text" placeholder="assets/avatar.jpg or https://..." />
+              </div>
+            </div>
+            <div class="field">
+              <label for="cfg-bio">Bio</label>
+              <textarea id="cfg-bio"></textarea>
+            </div>
+            <label class="check-row">
+              <input id="cfg-filter-enabled" type="checkbox" />
+              Show category filter pills (All Links, YouTube Videos, Free PDFs, Forms...)
+            </label>
+          </section>
+
+          <section class="panel">
+            <div class="social-item-bar">
+              <h2>Top Circular Social Buttons (YouTube, Instagram, Email...)</h2>
+              <button id="add-quick-btn" class="mini-btn" type="button">+ Add Icon</button>
+            </div>
+            <div id="quick-socials-container" style="display: flex; flex-direction: column; gap: 10px"></div>
+          </section>
+
+          <section class="panel">
+            <h2>2. Featured YouTube Video Spotlight</h2>
+            <label class="check-row">
+              <input id="cfg-yt-enabled" type="checkbox" />
+              Show Featured YouTube Video card at top
+            </label>
+            <div class="field">
+              <label for="cfg-yt-url">YouTube Video URL or ID</label>
+              <input
+                id="cfg-yt-url"
+                type="text"
+                placeholder="https://www.youtube.com/watch?v=..."
+              />
+            </div>
+            <div class="field-grid field-grid--two">
+              <div class="field">
+                <label for="cfg-yt-title">Video Title</label>
+                <input id="cfg-yt-title" type="text" />
+              </div>
+              <div class="field">
+                <label for="cfg-yt-cta">Button Label</label>
+                <input id="cfg-yt-cta" type="text" placeholder="Watch on YouTube" />
+              </div>
+              <div class="field">
+                <label for="cfg-yt-eyebrow">Top Pill Label</label>
+                <input id="cfg-yt-eyebrow" type="text" placeholder="WATCH FULL YOUTUBE VIDEO" />
+              </div>
+              <div class="field">
+                <label for="cfg-yt-duration">Duration / Tag</label>
+                <input id="cfg-yt-duration" type="text" placeholder="Full Video" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="cfg-yt-desc">Short Description</label>
+              <textarea id="cfg-yt-desc"></textarea>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="social-item-bar">
+              <h2>3. Link Categories (Videos, PDFs, Google Forms &amp; More)</h2>
+              <button id="add-group-btn" class="mini-btn" type="button">+ Add Category Group</button>
+            </div>
+            <div id="groups-container" style="display: flex; flex-direction: column; gap: 14px"></div>
+          </section>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 18px">
+          <section class="panel">
+            <h2>Instagram Story / Reel Deep-Link Generator</h2>
+            <p class="editor-sub">
+              Point any Story sticker or Reel caption to a specific YouTube video using one hosted
+              page.
+            </p>
+            <div class="field">
+              <label for="gen-base">Your Deployed Bio Page URL</label>
+              <input id="gen-base" type="url" placeholder="https://links.yourdomain.com/" />
+            </div>
+            <div class="field">
+              <label for="gen-yt">Target YouTube Video URL or ID</label>
+              <input id="gen-yt" type="text" placeholder="https://youtu.be/..." />
+            </div>
+            <div class="field">
+              <label for="gen-title">Custom Headline (optional)</label>
+              <input id="gen-title" type="text" placeholder="Watch the Full Guide" />
+            </div>
+            <div id="gen-output" class="output-url">Enter a YouTube URL above to generate a link.</div>
+            <div class="btn-row">
+              <button id="copy-gen-btn" class="btn-secondary" type="button">Copy Story Link</button>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2>Export Updated config.js</h2>
+            <p class="editor-sub">
+              Save this as <code>config.js</code> inside your landing page folder.
+            </p>
+            <textarea id="config-output" class="code-box" readonly></textarea>
+            <div class="btn-row">
+              <button id="copy-config-btn" class="btn-primary-yt" type="button" style="flex: 1">
+                Copy config.js
+              </button>
+              <button id="download-config-btn" class="btn-secondary" type="button">
+                Download config.js
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="config.js?v=12"></script>
+    <script src="app.js?v=12"></script>
+    <script>
+      (function () {
+        "use strict";
+        var LINK_TYPES = [
+          { value: "youtube", label: "YouTube Video / Channel" },
+          { value: "pdf", label: "PDF / Guide" },
+          { value: "form", label: "Google Form / Survey" },
+          { value: "calendar", label: "Booking / Calendar" },
+          { value: "download", label: "Direct File Download" },
+          { value: "website", label: "Website / Article" },
+          { value: "whatsapp", label: "WhatsApp" },
+          { value: "telegram", label: "Telegram" },
+          { value: "email", label: "Email" },
+          { value: "instagram", label: "Instagram" },
+          { value: "tiktok", label: "TikTok" },
+          { value: "x", label: "X (Twitter)" },
+          { value: "linkedin", label: "LinkedIn" },
+          { value: "link", label: "Other Link" },
+        ];
+
+        var baseCfg = JSON.parse(JSON.stringify(window.SOCIAL_HUB_CONFIG || {}));
+        baseCfg.profile = baseCfg.profile || {};
+        baseCfg.appearance = baseCfg.appearance || {};
+        baseCfg.quickSocials = Array.isArray(baseCfg.quickSocials) ? baseCfg.quickSocials : [];
+        baseCfg.featuredVideo = baseCfg.featuredVideo || {};
+        baseCfg.linkGroups = Array.isArray(baseCfg.linkGroups) ? baseCfg.linkGroups : [];
+
+        function normalizeUrlInput(val) {
+          var s = String(val || "").trim();
+          if (!s) return "";
+          if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)) {
+            return "mailto:" + s;
+          }
+          if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(s) || s.indexOf("./") === 0 || s.indexOf("/") === 0) {
+            return s;
+          }
+          if (/^(assets|pdfs|files)\//i.test(s)) {
+            return s;
+          }
+          if (/^[\w.-]+\.[a-z]{2,}(\/|$)/i.test(s)) {
+            return "https://" + s;
+          }
+          return s;
+        }
+
+        function toast(msg) {
+          var el = document.getElementById("toast");
+          el.textContent = msg;
+          el.classList.add("is-visible");
+          clearTimeout(toast._t);
+          toast._t = setTimeout(function () {
+            el.classList.remove("is-visible");
+          }, 2200);
+        }
+
+        function copyText(text, successMsg) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard
+              .writeText(text)
+              .then(function () {
+                toast(successMsg);
+              })
+              .catch(function () {
+                toast("Clipboard blocked — use Download config.js or copy manually.");
+              });
+            return;
+          }
+          toast("Clipboard unavailable — use Download config.js.");
+        }
+
+        var els = {
+          name: document.getElementById("cfg-name"),
+          handle: document.getElementById("cfg-handle"),
+          badge: document.getElementById("cfg-badge"),
+          avatar: document.getElementById("cfg-avatar"),
+          bio: document.getElementById("cfg-bio"),
+          filterEnabled: document.getElementById("cfg-filter-enabled"),
+          ytEnabled: document.getElementById("cfg-yt-enabled"),
+          ytUrl: document.getElementById("cfg-yt-url"),
+          ytTitle: document.getElementById("cfg-yt-title"),
+          ytCta: document.getElementById("cfg-yt-cta"),
+          ytEyebrow: document.getElementById("cfg-yt-eyebrow"),
+          ytDuration: document.getElementById("cfg-yt-duration"),
+          ytDesc: document.getElementById("cfg-yt-desc"),
+          quickContainer: document.getElementById("quick-socials-container"),
+          groupsContainer: document.getElementById("groups-container"),
+          output: document.getElementById("config-output"),
+          genBase: document.getElementById("gen-base"),
+          genYt: document.getElementById("gen-yt"),
+          genTitle: document.getElementById("gen-title"),
+          genOutput: document.getElementById("gen-output"),
+        };
+
+        els.name.value = baseCfg.profile.name || "";
+        els.handle.value = baseCfg.profile.handle || "";
+        els.badge.value = baseCfg.profile.badgeText || "";
+        els.avatar.value = baseCfg.profile.avatarUrl || "";
+        els.bio.value = baseCfg.profile.bio || "";
+        els.filterEnabled.checked = baseCfg.appearance.showCategoryFilter !== false;
+        els.ytEnabled.checked = baseCfg.featuredVideo.enabled !== false;
+        els.ytUrl.value = baseCfg.featuredVideo.url || "";
+        els.ytTitle.value = baseCfg.featuredVideo.title || "";
+        els.ytCta.value = baseCfg.featuredVideo.ctaText || "";
+        els.ytEyebrow.value = baseCfg.featuredVideo.eyebrow || "";
+        els.ytDuration.value = baseCfg.featuredVideo.duration || "";
+        els.ytDesc.value = baseCfg.featuredVideo.description || "";
+        els.genBase.value =
+          window.location.protocol === "file:"
+            ? "https://links.yourdomain.com/"
+            : window.location.href.replace(/customize\.html.*$/, "");
+
+        function refreshConfigOutput() {
+          baseCfg.profile.name = els.name.value.trim();
+          baseCfg.profile.handle = els.handle.value.trim();
+          baseCfg.profile.badgeText = els.badge.value.trim();
+          baseCfg.profile.avatarUrl = els.avatar.value.trim();
+          baseCfg.profile.bio = els.bio.value.trim();
+          baseCfg.appearance.showCategoryFilter = els.filterEnabled.checked;
+
+          baseCfg.featuredVideo.enabled = els.ytEnabled.checked;
+          baseCfg.featuredVideo.url = normalizeUrlInput(els.ytUrl.value);
+          baseCfg.featuredVideo.title = els.ytTitle.value.trim();
+          baseCfg.featuredVideo.ctaText = els.ytCta.value.trim();
+          baseCfg.featuredVideo.eyebrow = els.ytEyebrow.value.trim();
+          baseCfg.featuredVideo.duration = els.ytDuration.value.trim();
+          baseCfg.featuredVideo.description = els.ytDesc.value.trim();
+
+          els.output.value =
+            "window.SOCIAL_HUB_CONFIG = " + JSON.stringify(baseCfg, null, 2) + ";\n";
+        }
+
+        function renderQuickSocials() {
+          els.quickContainer.textContent = "";
+          baseCfg.quickSocials.forEach(function (item, idx) {
+            var row = document.createElement("div");
+            row.className = "social-item-row";
+
+            var bar = document.createElement("div");
+            bar.className = "social-item-bar";
+
+            var visWrap = document.createElement("label");
+            visWrap.className = "check-row";
+            var visChk = document.createElement("input");
+            visChk.type = "checkbox";
+            visChk.checked = item.enabled !== false;
+            visChk.addEventListener("change", function () {
+              item.enabled = visChk.checked;
+              refreshConfigOutput();
+            });
+            visWrap.appendChild(visChk);
+            visWrap.appendChild(document.createTextNode("Visible"));
+
+            var delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "mini-btn mini-btn--danger";
+            delBtn.textContent = "Remove";
+            delBtn.addEventListener("click", function () {
+              baseCfg.quickSocials.splice(idx, 1);
+              renderQuickSocials();
+              refreshConfigOutput();
+            });
+
+            bar.appendChild(visWrap);
+            bar.appendChild(delBtn);
+
+            var grid = document.createElement("div");
+            grid.className = "field-grid field-grid--two";
+
+            var typeField = document.createElement("div");
+            typeField.className = "field";
+            var typeLbl = document.createElement("label");
+            typeLbl.textContent = "Icon";
+            var typeSel = document.createElement("select");
+            LINK_TYPES.forEach(function (t) {
+              var opt = document.createElement("option");
+              opt.value = t.value;
+              opt.textContent = t.label;
+              if ((item.type || "link") === t.value) opt.selected = true;
+              typeSel.appendChild(opt);
+            });
+            typeSel.addEventListener("change", function () {
+              item.type = typeSel.value;
+              refreshConfigOutput();
+            });
+            typeField.appendChild(typeLbl);
+            typeField.appendChild(typeSel);
+
+            var lblField = document.createElement("div");
+            lblField.className = "field";
+            var lblTxt = document.createElement("label");
+            lblTxt.textContent = "Tooltip / Label";
+            var lblInp = document.createElement("input");
+            lblInp.type = "text";
+            lblInp.value = item.label || "";
+            lblInp.addEventListener("input", function () {
+              item.label = lblInp.value;
+              refreshConfigOutput();
+            });
+            lblField.appendChild(lblTxt);
+            lblField.appendChild(lblInp);
+
+            grid.appendChild(typeField);
+            grid.appendChild(lblField);
+
+            var urlField = document.createElement("div");
+            urlField.className = "field";
+            var urlLbl = document.createElement("label");
+            urlLbl.textContent = "URL (or mailto:you@email.com)";
+            var urlInp = document.createElement("input");
+            urlInp.type = "text";
+            urlInp.value = item.url || "";
+            urlInp.addEventListener("input", function () {
+              item.url = normalizeUrlInput(urlInp.value);
+              refreshConfigOutput();
+            });
+            urlField.appendChild(urlLbl);
+            urlField.appendChild(urlInp);
+
+            row.appendChild(bar);
+            row.appendChild(grid);
+            row.appendChild(urlField);
+            els.quickContainer.appendChild(row);
+          });
+        }
+
+        function renderGroups() {
+          els.groupsContainer.textContent = "";
+
+          baseCfg.linkGroups.forEach(function (group, gIdx) {
+            if (!Array.isArray(group.items)) group.items = [];
+
+            var groupBox = document.createElement("div");
+            groupBox.className = "group-box";
+
+            var groupTop = document.createElement("div");
+            groupTop.className = "social-item-bar";
+
+            var groupVisibleLbl = document.createElement("label");
+            groupVisibleLbl.className = "check-row";
+            var groupVisibleChk = document.createElement("input");
+            groupVisibleChk.type = "checkbox";
+            groupVisibleChk.checked = group.enabled !== false;
+            groupVisibleChk.addEventListener("change", function () {
+              group.enabled = groupVisibleChk.checked;
+              refreshConfigOutput();
+            });
+            groupVisibleLbl.appendChild(groupVisibleChk);
+            groupVisibleLbl.appendChild(document.createTextNode("Show Category"));
+
+            var groupActions = document.createElement("div");
+            groupActions.className = "mini-actions";
+
+            var addItemBtn = document.createElement("button");
+            addItemBtn.type = "button";
+            addItemBtn.className = "mini-btn";
+            addItemBtn.textContent = "+ Add Link";
+            addItemBtn.addEventListener("click", function () {
+              group.items.push({
+                enabled: true,
+                type: "link",
+                label: "New Resource",
+                subtitle: "",
+                badge: "",
+                url: "https://",
+                download: false,
+                highlight: false,
+              });
+              renderGroups();
+              refreshConfigOutput();
+            });
+
+            var gUpBtn = document.createElement("button");
+            gUpBtn.type = "button";
+            gUpBtn.className = "mini-btn";
+            gUpBtn.textContent = "↑";
+            gUpBtn.disabled = gIdx === 0;
+            gUpBtn.addEventListener("click", function () {
+              if (gIdx === 0) return;
+              var prev = baseCfg.linkGroups[gIdx - 1];
+              baseCfg.linkGroups[gIdx - 1] = group;
+              baseCfg.linkGroups[gIdx] = prev;
+              renderGroups();
+              refreshConfigOutput();
+            });
+
+            var gDownBtn = document.createElement("button");
+            gDownBtn.type = "button";
+            gDownBtn.className = "mini-btn";
+            gDownBtn.textContent = "↓";
+            gDownBtn.disabled = gIdx === baseCfg.linkGroups.length - 1;
+            gDownBtn.addEventListener("click", function () {
+              if (gIdx >= baseCfg.linkGroups.length - 1) return;
+              var next = baseCfg.linkGroups[gIdx + 1];
+              baseCfg.linkGroups[gIdx + 1] = group;
+              baseCfg.linkGroups[gIdx] = next;
+              renderGroups();
+              refreshConfigOutput();
+            });
+
+            var gDelBtn = document.createElement("button");
+            gDelBtn.type = "button";
+            gDelBtn.className = "mini-btn mini-btn--danger";
+            gDelBtn.textContent = "Delete Group";
+            gDelBtn.addEventListener("click", function () {
+              baseCfg.linkGroups.splice(gIdx, 1);
+              renderGroups();
+              refreshConfigOutput();
+            });
+
+            groupActions.appendChild(addItemBtn);
+            groupActions.appendChild(gUpBtn);
+            groupActions.appendChild(gDownBtn);
+            groupActions.appendChild(gDelBtn);
+            groupTop.appendChild(groupVisibleLbl);
+            groupTop.appendChild(groupActions);
+
+            var gTitleField = document.createElement("div");
+            gTitleField.className = "field";
+            var gTitleLbl = document.createElement("label");
+            gTitleLbl.textContent = "Category Title";
+            var gTitleInput = document.createElement("input");
+            gTitleInput.type = "text";
+            gTitleInput.value = group.title || "";
+            gTitleInput.addEventListener("input", function () {
+              group.title = gTitleInput.value;
+              group.id =
+                gTitleInput.value
+                  .toLowerCase()
+                  .replace(/[^a-z0-9]+/g, "-")
+                  .replace(/^-|-$/g, "") || "group-" + gIdx;
+              refreshConfigOutput();
+            });
+            gTitleField.appendChild(gTitleLbl);
+            gTitleField.appendChild(gTitleInput);
+
+            groupBox.appendChild(groupTop);
+            groupBox.appendChild(gTitleField);
+
+            group.items.forEach(function (item, idx) {
+              var row = document.createElement("div");
+              row.className = "social-item-row";
+
+              var bar = document.createElement("div");
+              bar.className = "social-item-bar";
+
+              var leftToggles = document.createElement("div");
+              leftToggles.className = "mini-actions";
+
+              var enabledWrap = document.createElement("label");
+              enabledWrap.className = "check-row";
+              var enabledCheck = document.createElement("input");
+              enabledCheck.type = "checkbox";
+              enabledCheck.checked = item.enabled !== false;
+              enabledCheck.addEventListener("change", function () {
+                item.enabled = enabledCheck.checked;
+                refreshConfigOutput();
+              });
+              enabledWrap.appendChild(enabledCheck);
+              enabledWrap.appendChild(document.createTextNode("Visible"));
+
+              var hlWrap = document.createElement("label");
+              hlWrap.className = "check-row";
+              var hlCheck = document.createElement("input");
+              hlCheck.type = "checkbox";
+              hlCheck.checked = Boolean(item.highlight);
+              hlCheck.addEventListener("change", function () {
+                item.highlight = hlCheck.checked;
+                refreshConfigOutput();
+              });
+              hlWrap.appendChild(hlCheck);
+              hlWrap.appendChild(document.createTextNode("Highlight"));
+
+              var dlWrap = document.createElement("label");
+              dlWrap.className = "check-row";
+              var dlCheck = document.createElement("input");
+              dlCheck.type = "checkbox";
+              dlCheck.checked = Boolean(item.download);
+              dlCheck.addEventListener("change", function () {
+                item.download = dlCheck.checked;
+                refreshConfigOutput();
+              });
+              dlWrap.appendChild(dlCheck);
+              dlWrap.appendChild(document.createTextNode("Force Download"));
+
+              leftToggles.appendChild(enabledWrap);
+              leftToggles.appendChild(hlWrap);
+              leftToggles.appendChild(dlWrap);
+
+              var actions = document.createElement("div");
+              actions.className = "mini-actions";
+
+              var upBtn = document.createElement("button");
+              upBtn.type = "button";
+              upBtn.className = "mini-btn";
+              upBtn.textContent = "↑";
+              upBtn.disabled = idx === 0;
+              upBtn.addEventListener("click", function () {
+                if (idx === 0) return;
+                var prev = group.items[idx - 1];
+                group.items[idx - 1] = item;
+                group.items[idx] = prev;
+                renderGroups();
+                refreshConfigOutput();
+              });
+
+              var downBtn = document.createElement("button");
+              downBtn.type = "button";
+              downBtn.className = "mini-btn";
+              downBtn.textContent = "↓";
+              downBtn.disabled = idx === group.items.length - 1;
+              downBtn.addEventListener("click", function () {
+                if (idx >= group.items.length - 1) return;
+                var next = group.items[idx + 1];
+                group.items[idx + 1] = item;
+                group.items[idx] = next;
+                renderGroups();
+                refreshConfigOutput();
+              });
+
+              var delBtn = document.createElement("button");
+              delBtn.type = "button";
+              delBtn.className = "mini-btn mini-btn--danger";
+              delBtn.textContent = "Remove";
+              delBtn.addEventListener("click", function () {
+                group.items.splice(idx, 1);
+                renderGroups();
+                refreshConfigOutput();
+              });
+
+              actions.appendChild(upBtn);
+              actions.appendChild(downBtn);
+              actions.appendChild(delBtn);
+              bar.appendChild(leftToggles);
+              bar.appendChild(actions);
+
+              var grid = document.createElement("div");
+              grid.className = "field-grid field-grid--two";
+
+              var typeField = document.createElement("div");
+              typeField.className = "field";
+              var typeLabel = document.createElement("label");
+              typeLabel.textContent = "Link Purpose / Icon";
+              var typeSelect = document.createElement("select");
+              LINK_TYPES.forEach(function (t) {
+                var opt = document.createElement("option");
+                opt.value = t.value;
+                opt.textContent = t.label;
+                if ((item.type || "link") === t.value) opt.selected = true;
+                typeSelect.appendChild(opt);
+              });
+              typeSelect.addEventListener("change", function () {
+                item.type = typeSelect.value;
+                refreshConfigOutput();
+              });
+              typeField.appendChild(typeLabel);
+              typeField.appendChild(typeSelect);
+
+              var labelField = document.createElement("div");
+              labelField.className = "field";
+              var labelLbl = document.createElement("label");
+              labelLbl.textContent = "Button Title";
+              var labelInput = document.createElement("input");
+              labelInput.type = "text";
+              labelInput.value = item.label || "";
+              labelInput.addEventListener("input", function () {
+                item.label = labelInput.value;
+                refreshConfigOutput();
+              });
+              labelField.appendChild(labelLbl);
+              labelField.appendChild(labelInput);
+
+              var subField = document.createElement("div");
+              subField.className = "field";
+              var subLbl = document.createElement("label");
+              subLbl.textContent = "Subtitle";
+              var subInput = document.createElement("input");
+              subInput.type = "text";
+              subInput.value = item.subtitle || "";
+              subInput.addEventListener("input", function () {
+                item.subtitle = subInput.value;
+                refreshConfigOutput();
+              });
+              subField.appendChild(subLbl);
+              subField.appendChild(subInput);
+
+              var badgeField = document.createElement("div");
+              badgeField.className = "field";
+              var badgeLbl = document.createElement("label");
+              badgeLbl.textContent = "Tag Badge (e.g. Free PDF, Form)";
+              var badgeInput = document.createElement("input");
+              badgeInput.type = "text";
+              badgeInput.value = item.badge || "";
+              badgeInput.addEventListener("input", function () {
+                item.badge = badgeInput.value;
+                refreshConfigOutput();
+              });
+              badgeField.appendChild(badgeLbl);
+              badgeField.appendChild(badgeInput);
+
+              grid.appendChild(typeField);
+              grid.appendChild(labelField);
+              grid.appendChild(subField);
+              grid.appendChild(badgeField);
+
+              var urlField = document.createElement("div");
+              urlField.className = "field";
+              var urlLbl = document.createElement("label");
+              urlLbl.textContent = "Destination URL (YouTube, Google Drive PDF, Google Form, etc.)";
+              var urlInput = document.createElement("input");
+              urlInput.type = "text";
+              urlInput.value = item.url || "";
+              urlInput.addEventListener("input", function () {
+                item.url = normalizeUrlInput(urlInput.value);
+                refreshConfigOutput();
+              });
+              urlField.appendChild(urlLbl);
+              urlField.appendChild(urlInput);
+
+              row.appendChild(bar);
+              row.appendChild(grid);
+              row.appendChild(urlField);
+              groupBox.appendChild(row);
+            });
+
+            els.groupsContainer.appendChild(groupBox);
+          });
+        }
+
+        function refreshStoryGenerator() {
+          var base = els.genBase.value.trim() || "https://links.yourdomain.com/";
+          var parsed = window.SocialHubUtils.parseYouTubeUrl(els.genYt.value.trim());
+          if (!parsed.videoId) {
+            els.genOutput.textContent = "Enter a valid YouTube URL or 11-character video ID above.";
+            return;
+          }
+          try {
+            var target = new URL(base);
+            target.searchParams.set("v", parsed.videoId);
+            if (parsed.startSeconds > 0) target.searchParams.set("t", String(parsed.startSeconds));
+            if (els.genTitle.value.trim()) target.searchParams.set("title", els.genTitle.value.trim());
+            els.genOutput.textContent = target.toString();
+          } catch (_err) {
+            els.genOutput.textContent = "Enter a valid base URL (starting with https://).";
+          }
+        }
+
+        [
+          els.name,
+          els.handle,
+          els.badge,
+          els.avatar,
+          els.bio,
+          els.filterEnabled,
+          els.ytEnabled,
+          els.ytUrl,
+          els.ytTitle,
+          els.ytCta,
+          els.ytEyebrow,
+          els.ytDuration,
+          els.ytDesc,
+        ].forEach(function (el) {
+          el.addEventListener("input", refreshConfigOutput);
+          el.addEventListener("change", refreshConfigOutput);
+        });
+
+        [els.genBase, els.genYt, els.genTitle].forEach(function (el) {
+          el.addEventListener("input", refreshStoryGenerator);
+        });
+
+        document.getElementById("add-quick-btn").addEventListener("click", function () {
+          baseCfg.quickSocials.push({
+            enabled: true,
+            type: "instagram",
+            label: "Social Link",
+            url: "https://",
+          });
+          renderQuickSocials();
+          refreshConfigOutput();
+        });
+
+        document.getElementById("add-group-btn").addEventListener("click", function () {
+          baseCfg.linkGroups.push({
+            id: "group-" + Date.now(),
+            enabled: true,
+            title: "New Category",
+            items: [
+              {
+                enabled: true,
+                type: "pdf",
+                label: "New Guide or Resource",
+                subtitle: "",
+                badge: "New",
+                url: "https://",
+                download: false,
+                highlight: false,
+              },
+            ],
+          });
+          renderGroups();
+          refreshConfigOutput();
+        });
+
+        document.getElementById("copy-config-btn").addEventListener("click", function () {
+          copyText(els.output.value, "config.js copied!");
+        });
+
+        document.getElementById("download-config-btn").addEventListener("click", function () {
+          var blob = new Blob([els.output.value], { type: "application/javascript" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "config.js";
+          a.click();
+          setTimeout(function () {
+            URL.revokeObjectURL(url);
+          }, 500);
+          toast("Downloaded config.js");
+        });
+
+        document.getElementById("copy-gen-btn").addEventListener("click", function () {
+          var val = els.genOutput.textContent;
+          if (val.indexOf("http") !== 0) return;
+          copyText(val, "Story link copied!");
+        });
+
+        renderQuickSocials();
+        renderGroups();
+        refreshConfigOutput();
+        refreshStoryGenerator();
+      })();
+    </script>
+  </body>
+</html>
