@@ -294,7 +294,7 @@ body {
   color: var(--text);
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   box-shadow: var(--shadow-sm);
 }
 
@@ -305,9 +305,9 @@ body {
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(255, 153, 51, 0.85) 28%,
-    rgba(255, 153, 51, 0.45) 52%,
-    rgba(255, 153, 51, 0) 74%
+    rgba(255, 153, 51, 0.85) 35%,
+    rgba(255, 153, 51, 0.4) 55%,
+    rgba(255, 153, 51, 0) 75%
   );
   filter: blur(6px);
   opacity: 0;
@@ -320,8 +320,6 @@ body {
 .quick-social-pill:hover,
 .quick-social-pill:focus-visible {
   transform: scale(1.16);
-  border-color: var(--saffron);
-  box-shadow: 0 0 12px 2px rgba(255, 153, 51, 0.38);
 }
 
 .quick-social-pill:hover::before,
@@ -333,8 +331,6 @@ body {
 
 .quick-social-pill:active {
   transform: scale(1.12);
-  border-color: var(--saffron);
-  background: var(--saffron);
 }
 
 /* Featured YouTube Card */
