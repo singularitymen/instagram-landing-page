@@ -40,7 +40,24 @@ window.SOCIAL_HUB_CONFIG = {
     "customThumbnail": "",
     "allowInlinePreview": true
   },
-  "linkGroups": [],
+  "linkGroups": [
+    {
+      "id": "free-guides",
+      "title": "Free Guides & PDFs",
+      "enabled": true,
+      "items": [
+        {
+          "enabled": true,
+          "type": "pdf",
+          "label": "Quitting Smoking & Reversing ED Recovery Plan",
+          "subtitle": "3-Page Action Guide (PDF)",
+          "badge": "Free",
+          "url": "assets/quitting-smoking-ed-recovery-plan.pdf",
+          "download": true
+        }
+      ]
+    }
+  ],
   "behavior": {
     "enableYouTubeDeepLink": true,
     "showInAppBrowserHint": true,
