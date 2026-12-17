@@ -54,6 +54,15 @@ window.SOCIAL_HUB_CONFIG = {
           "badge": "Free",
           "url": "assets/quitting-smoking-ed-recovery-plan.pdf",
           "download": true
+        },
+        {
+          "enabled": true,
+          "type": "pdf",
+          "label": "Natural Testosterone Boosting Guide",
+          "subtitle": "Action Guide (PDF)",
+          "badge": "Free",
+          "url": "assets/Natural-Testosterone-Boosting-Guide.pdf",
+          "download": true
         }
       ]
     }
